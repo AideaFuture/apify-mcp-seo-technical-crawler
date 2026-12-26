@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "page-audited": {
+      "eventTitle": "Page technical SEO audit completed",
+      "eventDescription": "Charged once per successfully audited HTML page returning metadata, canonical, hreflang, robots, JSON-LD, OpenGraph, Twitter Card, broken link, and SEO score diagnostics. Site summary, SSRF blocks, and network/timeout errors are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
