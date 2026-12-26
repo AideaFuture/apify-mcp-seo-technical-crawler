@@ -1,0 +1,33 @@
+name: Apify MCP Technical SEO Crawler CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Syntax, Schema & Unit Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check ESM modules
+        run: npm run check
+      - name: Validate .actor and MCP JSON manifests
+        run: |
+          node -e "
+            const fs = require('fs');
+            for (const f of ['.actor/actor.json','.actor/input_schema.json','.actor/dataset_schema.json','.actor/pay_per_event.json','mcp-manifest.json','package.json']) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+              console.log('VALID_JSON', f);
+            }
+          "
+      - name: Run zero-dependency unit tests
+        run: npm test
