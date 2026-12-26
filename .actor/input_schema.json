@@ -1,0 +1,127 @@
+{
+  "title": "MCP Technical SEO Crawler Input",
+  "description": "Crawl websites without a browser to audit technical SEO (metadata, headings, canonical, hreflang, meta robots, image alt, OpenGraph, Twitter Card, JSON-LD), detect broken links, flag duplicate metadata and orphan pages, and compute 0-100 SEO scores.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": ["startUrls"],
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "One or more HTTP/HTTPS seed URLs to audit (e.g. 'https://example.com/'). Private/internal IPs and localhost are strictly blocked.",
+      "editor": "stringList",
+      "default": ["https://example.com/"],
+      "prefill": ["https://example.com/"]
+    },
+    "maxPages": {
+      "title": "Max Pages to Audit",
+      "type": "integer",
+      "description": "Maximum number of unique HTML pages crawled and audited in one run.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 25,
+      "prefill": 25
+    },
+    "maxDepth": {
+      "title": "Max Crawl Depth",
+      "type": "integer",
+      "description": "Maximum link hop depth from start URLs (0 = seed URLs only).",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 3,
+      "prefill": 3
+    },
+    "includeSubdomains": {
+      "title": "Include Subdomains",
+      "type": "boolean",
+      "description": "Treat subdomains of the seed registrable domain as internal pages.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Fetch /robots.txt and obey Disallow/Allow and Crawl-delay rules.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "useSitemapSeeds": {
+      "title": "Seed URLs from sitemap.xml",
+      "type": "boolean",
+      "description": "Discover additional URLs from robots.txt Sitemap directives or /sitemap.xml (also helps identify orphan pages).",
+      "editor": "checkbox",
+      "default": true
+    },
+    "checkBrokenLinks": {
+      "title": "Check Broken Links",
+      "type": "boolean",
+      "description": "Verify extracted links using HEAD (with GET fallback) to detect 4xx/5xx responses and redirect chains.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "checkExternalLinks": {
+      "title": "Also Check External Links",
+      "type": "boolean",
+      "description": "When checkBrokenLinks is enabled, verify outbound links to third-party domains as well.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxLinksToCheck": {
+      "title": "Max Unique Links to Verify",
+      "type": "integer",
+      "description": "Upper cap on unique URLs probed by the broken-link checker.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 500,
+      "default": 100,
+      "prefill": 100
+    },
+    "concurrency": {
+      "title": "Crawler Concurrency",
+      "type": "integer",
+      "description": "Maximum simultaneous HTTP requests.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 4,
+      "prefill": 4
+    },
+    "crawlDelayMs": {
+      "title": "Per-Host Crawl Delay (ms)",
+      "type": "integer",
+      "description": "Minimum gap between requests sent to the same host.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 5000,
+      "default": 100,
+      "prefill": 100
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 25000,
+      "default": 10000,
+      "prefill": 10000
+    },
+    "userAgent": {
+      "title": "User-Agent Header",
+      "type": "string",
+      "description": "Custom User-Agent sent with HTTP requests and matched against robots.txt.",
+      "editor": "textfield",
+      "default": "AideaFutureSEOBot/1.0 (+https://apify.com)",
+      "prefill": "AideaFutureSEOBot/1.0 (+https://apify.com)"
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Attach compact tokenOptimizedMarkdown digests for LLM/MCP context windows.",
+      "editor": "checkbox",
+      "default": true
+    }
+  }
+}
