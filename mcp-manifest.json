@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "name": "apify-mcp-seo-technical-crawler",
+  "title": "MCP Technical SEO Crawler, Schema Validator & Broken Link Auditor",
+  "description": "Zero-browser MCP tool that crawls websites respecting robots.txt and sitemap.xml, audits technical SEO (title, meta description, H1, canonical, hreflang, meta robots, image alt, OpenGraph, Twitter Card, JSON-LD), checks broken links, detects duplicate titles/descriptions and orphan pages, and returns 0-100 SEO scores with token-optimized Markdown.",
+  "pricing": {
+    "model": "pay-per-event",
+    "currency": "USD",
+    "events": [
+      { "name": "actor-start", "priceUsd": 0.001 },
+      { "name": "page-audited", "priceUsd": 0.01 }
+    ]
+  },
+  "tools": [
+    {
+      "name": "audit_site_technical_seo",
+      "description": "Crawl a website without a browser and return per-page technical SEO audits (metadata, canonical, hreflang, JSON-LD, OpenGraph, Twitter Cards, broken links) plus a free site-level summary with duplicate/orphan detection and 0-100 SEO score.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["startUrls"],
+        "properties": {
+          "startUrls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Seed HTTP/HTTPS URLs to crawl (e.g. ['https://example.com/'])."
+          },
+          "maxPages": { "type": "integer", "default": 25 },
+          "maxDepth": { "type": "integer", "default": 3 },
+          "includeSubdomains": { "type": "boolean", "default": false },
+          "respectRobotsTxt": { "type": "boolean", "default": true },
+          "useSitemapSeeds": { "type": "boolean", "default": true },
+          "checkBrokenLinks": { "type": "boolean", "default": true },
+          "checkExternalLinks": { "type": "boolean", "default": false },
+          "maxLinksToCheck": { "type": "integer", "default": 100 },
+          "concurrency": { "type": "integer", "default": 4 },
+          "crawlDelayMs": { "type": "integer", "default": 100 },
+          "timeoutMs": { "type": "integer", "default": 10000 },
+          "userAgent": { "type": "string", "default": "AideaFutureSEOBot/1.0 (+https://apify.com)" },
+          "includeMarkdownSummary": { "type": "boolean", "default": true }
+        }
+      }
+    }
+  ]
+}
