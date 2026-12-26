@@ -1,0 +1,129 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "recordType": {
+      "type": "string",
+      "description": "Either 'page-audit' (billed) or 'site-summary' (free aggregate record)."
+    },
+    "url": {
+      "type": "string",
+      "description": "Normalized page URL (or seed origin for site-summary)."
+    },
+    "status": {
+      "type": "string",
+      "description": "Audit status: ok, error, skipped_non_html, blocked_robots, or blocked_ssrf."
+    },
+    "httpStatus": {
+      "type": "integer",
+      "description": "Final HTTP status code returned for the page."
+    },
+    "depth": {
+      "type": "integer",
+      "description": "BFS crawl depth from seed URL."
+    },
+    "seoScore": {
+      "type": "integer",
+      "description": "Technical SEO score from 0 to 100."
+    },
+    "grade": {
+      "type": "string",
+      "description": "Letter grade (A, B, C, D, or F)."
+    },
+    "title": {
+      "type": "object",
+      "description": "Title tag audit ({ text, length, count, status })."
+    },
+    "metaDescription": {
+      "type": "object",
+      "description": "Meta description audit ({ text, length, count, status })."
+    },
+    "canonical": {
+      "type": "object",
+      "description": "Canonical link audit ({ href, count, matchesUrl, protocolDowngrade })."
+    },
+    "robotsMeta": {
+      "type": "object",
+      "description": "Meta robots / googlebot directives and conflict detection."
+    },
+    "hreflang": {
+      "type": "array",
+      "description": "Parsed hreflang alternate link tags with validation flags."
+    },
+    "headings": {
+      "type": "object",
+      "description": "H1-H6 counts, H1 texts, and hierarchy skip flags."
+    },
+    "images": {
+      "type": "object",
+      "description": "Image counts ({ total, missingAlt, emptyAlt, missingDimensions })."
+    },
+    "social": {
+      "type": "object",
+      "description": "OpenGraph and Twitter Card completeness and extracted tags."
+    },
+    "jsonLd": {
+      "type": "object",
+      "description": "JSON-LD structured data blocks, detected @type list, and parse errors."
+    },
+    "links": {
+      "type": "object",
+      "description": "Extracted internal/external/nofollow link counts and broken links."
+    },
+    "inlinkCount": {
+      "type": "integer",
+      "description": "Number of distinct crawled internal pages linking to this URL."
+    },
+    "isOrphan": {
+      "type": "boolean",
+      "description": "True when a sitemap/secondary page has zero discovered internal inlinks."
+    },
+    "issues": {
+      "type": "array",
+      "description": "Structured SEO issue objects ({ code, severity, message })."
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "Actionable technical SEO remediation recommendations."
+    },
+    "tokenOptimizedMarkdown": {
+      "type": "string",
+      "description": "Compact Markdown digest formatted for LLM/MCP tool responses."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Technical SEO Audit Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "url",
+          "status",
+          "httpStatus",
+          "depth",
+          "seoScore",
+          "grade",
+          "inlinkCount",
+          "isOrphan",
+          "issues",
+          "recommendations"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type", "format": "text" },
+          "url": { "label": "URL", "format": "link" },
+          "status": { "label": "Status", "format": "text" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "depth": { "label": "Depth", "format": "number" },
+          "seoScore": { "label": "SEO Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "inlinkCount": { "label": "Inlinks", "format": "number" },
+          "isOrphan": { "label": "Orphan", "format": "boolean" },
+          "issues": { "label": "Issues", "format": "array" },
+          "recommendations": { "label": "Fixes", "format": "array" }
+        }
+      }
+    }
+  }
+}
