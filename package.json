@@ -1,0 +1,35 @@
+{
+  "name": "apify-mcp-seo-technical-crawler",
+  "version": "1.0.0",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool for technical SEO site audits: BFS crawler obeying robots.txt and sitemap.xml, meta/canonical/hreflang/robots checks, JSON-LD/OpenGraph/Twitter Card extraction, broken link detection, duplicate/orphan analysis, and 0-100 SEO score.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/seo-crawler.test.mjs",
+    "check": "node --check src/security.mjs && node --check src/url-utils.mjs && node --check src/robots-sitemap.mjs && node --check src/html-seo-parser.mjs && node --check src/crawler.mjs && node --check src/main.mjs && node --check test/seo-crawler.test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "seo",
+    "technical-seo",
+    "seo-audit",
+    "crawler",
+    "broken-link-checker",
+    "json-ld",
+    "schema-org",
+    "opengraph",
+    "hreflang",
+    "robots-txt",
+    "sitemap",
+    "zero-dependency",
+    "ai-agent"
+  ]
+}
