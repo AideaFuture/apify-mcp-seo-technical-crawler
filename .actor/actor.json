@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-seo-technical-crawler",
+  "title": "MCP Technical SEO Crawler, Schema Validator & Broken Link Auditor",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that crawls websites obeying robots.txt and sitemap.xml, audits titles, descriptions, headings, canonicals, hreflang, meta robots, image alts, OpenGraph, Twitter Cards, and JSON-LD, checks broken links, flags duplicate metadata and orphan pages, and produces 0-100 SEO scores.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
